@@ -1,0 +1,2 @@
+# EasyGestion
+EasyGestion Promotions Client
