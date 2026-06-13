@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Promotions du Jour</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f4f4;
+    margin:0;
+    padding:15px;
+}
+
+.header{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.header h1{
+    color:#d60000;
+    font-size:42px;
+    margin-bottom:5px;
+}
+
+.header p{
+    color:#666;
+    font-size:18px;
+}
+
+.card{
+    background:white;
+    border-radius:15px;
+    padding:20px;
+    margin-bottom:15px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.15);
+}
+
+.article{
+    font-size:28px;
+    font-weight:bold;
+    margin-bottom:15px;
+}
+
+.old-price{
+    color:red;
+    text-decoration:line-through;
+    font-size:24px;
+}
+
+.new-price{
+    color:green;
+    font-size:42px;
+    font-weight:bold;
+    margin-top:5px;
+}
+
+.date{
+    margin-top:10px;
+    color:#666;
+    font-size:16px;
+}
+
+.footer{
+    text-align:center;
+    margin-top:20px;
+    color:#888;
+    font-size:14px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="header">
+
+```
+<h1>🔥 Promotions du Jour</h1>
+
+<p>Consultez nos meilleures offres</p>
+```
+
+</div>
+
+<div id="liste">
+Chargement...
+</div>
+
+<div class="footer">
+
+```
+Promotions mises à jour automatiquement
+```
+
+</div>
+
+<script>
+
+async function chargerPromotions(){
+
+    try{
+
+        const response =
+        await fetch('/api/promotions');
+
+        const promotions =
+        await response.json();
+
+        let html = "";
+
+        promotions.forEach(p => {
+
+            html += `
+            <div class="card">
+
+                <div class="article">
+                    ${p.article}
+                </div>
+
+                <div class="old-price">
+                    ${p.ancien_prix} DA
+                </div>
+
+                <div class="new-price">
+                    ${p.nouveau_prix} DA
+                </div>
+
+                <div class="date">
+                    Expire le : ${p.date}
+                </div>
+
+            </div>
+            `;
+        });
+
+        document.getElementById("liste").innerHTML =
+        html;
+
+    }
+    catch(error){
+
+        document.getElementById("liste").innerHTML =
+        "<h2>Impossible de charger les promotions</h2>";
+
+    }
+
+}
+
+chargerPromotions();
+
+</script>
+
+</body>
+
+</html>
